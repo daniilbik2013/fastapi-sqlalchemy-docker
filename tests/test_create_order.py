@@ -14,9 +14,11 @@ def test_create_order_success():
     fake_product.price = 28000
     fake_product.quantity = 5
     mock_product_repo = AsyncMock()
+    mock_order_repo = AsyncMock()
     mock_product_repo.get_product.return_value = fake_product
-    
-    app.dependency_overrides[get_product_repo] = lambda: mock_product_product
+mock_order_repo.create_order.return_value = {"status": "ok"}
+ app.dependency_overrides[get_product_repo] = lambda: mock_product_repo
+app.dependency_overrides[get_order_repo] = lambda: mock_order_repo
     
     response = client.post(
         "/orders",
