@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from app.models import OrderCreate
 from app.db import OrderRepository
-from app.dependencies import get_order_repo
+from app.routers.dependencies import get_order_repo
 from app.configs.limiter import limiter
 
 router = APIRouter()
