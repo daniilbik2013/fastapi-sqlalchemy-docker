@@ -12,7 +12,7 @@ class OrderRepository:
         product = await self.db.get(Product, product_id)
         if not product:
             return ProductNotFound()
-        if product.quantity < amount:
+        elif product.quantity < amount:
             return NotEnoughProducts()
             
         product.quantity -= amount
