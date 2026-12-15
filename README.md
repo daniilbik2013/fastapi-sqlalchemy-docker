@@ -43,7 +43,7 @@
 
 1. Склонировать репозиторий
 ```bash
-git clone "https://github.com/daniilbik2013/fastapi-backend
+git clone "https://github.com/daniilbik2013/fastapi-backend"
 ```
 
 2. Установить зависимости
