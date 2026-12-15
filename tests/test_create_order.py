@@ -47,7 +47,7 @@ def test_create_order_failed():
         "/orders",
         json={
         "product_id": 1,
-        "amount": 3
+        "amount": 10
     })
     
     assert response.status_code == 200
