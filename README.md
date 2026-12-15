@@ -21,16 +21,16 @@
 #### OrderRepository
 Методы класса OrderRepository
 
-- create_order
+- create_order<br/>
 Создание заказа через SQLAlchemy - add(), get(), rollback(), commit()
 
 #### ProductRepository
 Методы класса ProductRepository:
 
-- create_product
+- create_product<br/>
 Создание товара через SQLAlchemy - add(), commit(), refresh(), rollback()
 
-- get_all_products
+- get_all_products<br/>
 Возврат товаров через SQLAlchemy - select()
 
 ## Запуск
