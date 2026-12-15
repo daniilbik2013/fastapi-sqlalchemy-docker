@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field
 
-# Pydantic модель со значениями name - строка, мин. колво-символов 1, макс. кол-во символов 50. price - целое число, quantity - целое число(Кол-во товаров на складе)
+# Pydantic модель со значениями name - строка, мин. кол-во символов 1, макс. кол-во символов 50. price - целое число, quantity - целое число(Кол-во товаров на складе)
 class ProductCreate(BaseModel):
     name: str = Field(min_length=1, max_length=50)
     price: int
