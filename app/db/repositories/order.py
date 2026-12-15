@@ -8,7 +8,7 @@ class OrderRepository:
     def __init__(self, db: AsyncSession):
         self.db = db
     
-    async def create_order(self, product_id: int, quantity: int):
+    async def create_order(self, product_id: int, amount: int):
         product = await self.db.get(Product, product_id)
         if not product:
             return ProductNotFound()
