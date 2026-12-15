@@ -6,7 +6,7 @@ class ProductCreate(BaseModel):
     price: int
     quantity: int
 
-# Pydantic модель заказа, product_id (id продукта которого заказали) - целое число, amount(Кол-во продукта которого заказали) - целое число
+# Pydantic модель заказа, product_id (id продукта которого заказали) - целое число, amount(Кол-во нужных продуктов в заказе) - целое число
 class OrderCreate(BaseModel):
     product_id: int
     amount: int
