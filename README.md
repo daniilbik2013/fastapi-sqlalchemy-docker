@@ -1,13 +1,37 @@
 # Мой бекенд на FastAPI, SQLAlchemy, PostgreSQL
 
-- В данном бекенд проекте написан чистый архитектурный код с тестами, базой данных, орм и веб фреймворком
+- В данном бекенд проекте написан чистый архитектурный код с тестами, базой данных, орм и веб фреймворком fastai
 
 ## Стек
 
-- FastAPI
-- SQLAlchemy
+- FastAPI 0.99.0
+- SQLAlchemy 2.0
 - Pytest
-- Pydantic
+- Pydantic v1
+
+## Роуты
+- GET
+/all_products (Отдача товаров)
+- POST
+/products (Создание товара)
+/orders (Создание заказа)
+
+## База Данных
+
+#### OrderRepository
+Методы класса OrderRepository
+
+- create_order
+Создание заказа через SQLAlchemy - add(), get(), rollback(), commit()
+
+#### ProductRepository
+Методы класса ProductRepository:
+
+- create_product
+Создание товара через SQLAlchemy - add(), commit(), refresh(), rollback()
+
+- get_all_products
+Возврат товаров через SQLAlchemy - select()
 
 ## Запуск
 
