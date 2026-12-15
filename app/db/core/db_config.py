@@ -5,12 +5,15 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+# Создание "пула" соединений
 engine = create_async_engine(
   os.getenv("DB_URL"),
   echo=False,
   pool_size=10,
   max_overflow=20
 )
+
+# Создание генератора сессий
 async_session = async_sessionmaker(
   engine,
   class_=AsyncSession,
