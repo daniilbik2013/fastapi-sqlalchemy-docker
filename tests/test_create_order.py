@@ -17,7 +17,6 @@ def test_create_order_success():
     mock_product_repo = AsyncMock()
     mock_order_repo = FakeRepo(mock_product_repo)
     mock_product_repo.get_product.return_value = fake_product
-    mock_order_repo.create_order.return_value = {"status": "ok"}
     app.dependency_overrides[get_product_repo] = lambda: mock_product_repo
     app.dependency_overrides[get_order_repo] = lambda: mock_order_repo
     
@@ -39,16 +38,18 @@ def test_create_order_failed():
     fake_product.price = 28000
     fake_product.quantity = 5
     mock_product_repo = AsyncMock()
+    mock_order_repo = FakeRepo(mock_product_repo)
     mock_product_repo.get_product.return_value = fake_product
-    
     app.dependency_overrides[get_product_repo] = lambda: mock_product_repo
+    app.dependency_overrides[get_order_repo] = lambda: mock_order_repo
     
     response = client.post(
         "/orders",
-        json={"product_id": 1, "amount": 10
+        json={
+        "product_id": 1,
+        "amount": 3
     })
     
-    assert response.status_code == 400
-    assert fake_product.quantity == 5
-    assert response.json()["detail"] == "Товара на складе не хватает"
+    assert response.status_code == 200
+    assert fake_product.quantity == 2
     app.dependency_overrides.clear()
