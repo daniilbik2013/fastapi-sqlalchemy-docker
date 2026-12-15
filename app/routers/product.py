@@ -1,6 +1,6 @@
 from app.db import ProductRepository
 from fastapi import APIRouter, Depends
-from app.dependencies import get_product_repo
+from app.routers.dependencies import get_product_repo
 from app.models import ProductCreate
 from app.configs.limiter import limiter
 
@@ -20,6 +20,6 @@ async def create_product(data: ProductCreate, product_repo: ProductRepository = 
 
 @router.get("/all_products")
 @limiter.limit("60/minute")
-async def get_products(product_repo: ProductRepository):
+async def get_products(product_repo: ProductRepository = Depends(get_product_repo)):
     products = await product_repo.get_all_products()
     return {"products": products}
