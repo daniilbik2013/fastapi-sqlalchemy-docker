@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 #Реккоментируй при использовании middleware
 #from fastapi.middleware.cors import CORSMiddleware
 
+# Настраиваем lifespan создавая таблицы если их еще нет
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     async with engine.begin() as conn:
@@ -17,7 +18,9 @@ async def lifespan(app: FastAPI):
     finally:
         await engine.dispose()
 
+# Передаем lifespan в app
 app = FastAPI(lifespan=lifespan)
+# Сохраняем limiter в app
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
@@ -29,5 +32,6 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
     #allow_headers=[*],
 #)
 
+# Импортируем роуты
 app.include_router(order.router)
 app.include_router(product.router)
