@@ -11,8 +11,8 @@ router = APIRouter()
 @limiter.limit("10/minute")
 async def create_order(order_repo: OrderRepository = Depends(get_order_repo), data: OrderCreate):
     order = await order_repo.create_order(data.product_id, data.amount)
-    if order == NotEnoughProducts:
-        return {"status": "error", "message": "Товара на складе не хватает"}
-    elif order == ProductNotFound:
-        return {"status": "error", "message": "Данного товара не существует"}
+    if isinstance(order, NotEnoughProducts):
+        raise HTTPException(status_code=400, detail="Товара на складе не хватает")
+    elif isinstance(order, ProductNotFound):
+        raise HTTPException(status_code=400, detail="Товар на складе отсуствует")
     return {"status": "ok", "order_id": order.id}
