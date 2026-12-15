@@ -4,6 +4,7 @@ import pytest
 import asyncio
 from app.routers.dependencies import get_product_repo, get_order_repo
 from app.main import app
+from tests.fakes import FakeRepo
 
 client = TestClient(app)
 
@@ -14,7 +15,7 @@ def test_create_order_success():
     fake_product.price = 28000
     fake_product.quantity = 5
     mock_product_repo = AsyncMock()
-    mock_order_repo = AsyncMock()
+    mock_order_repo = FakeRepo(mock_product_repo)
     mock_product_repo.get_product.return_value = fake_product
     mock_order_repo.create_order.return_value = {"status": "ok"}
     app.dependency_overrides[get_product_repo] = lambda: mock_product_repo
