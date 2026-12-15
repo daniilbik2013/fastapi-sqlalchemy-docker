@@ -21,6 +21,8 @@ class OrderRepository:
         self.db.add(new_order)
         try:
             await self.db.commit()
+            await self.db.refresh(new_order)
         except Exception as e:
             await self.db.rollback()
+            logger.error(f"Ошибка при создании задачи: {e}")
             return False
