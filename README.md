@@ -11,10 +11,13 @@
 - pytest (тесты)
 
 ## Запуск
-1. `git clone "https://github.com/daniilbik2013/fastapi-backend"`
-2. `pip install -r requirements.txt`
-3. `uvicorn app.main:app`
-4. Swagger: http://127.0.0.1:8000/docs
+1. ```bash
+   git clone "https://github.com/daniilbik2013/fastapi-backend"```
+3. ```bash
+   pip install -r requirements.txt```
+5. ```bash
+   uvicorn app.main:app```
+7. Swagger: http://127.0.0.1:8000/docs
 
 ## Эндпоинты
 - `POST /products` — создать товар
