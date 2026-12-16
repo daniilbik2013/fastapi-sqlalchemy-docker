@@ -10,7 +10,7 @@ class Product(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     name: Mapped[str] = mapped_column(String(50))
     price: Mapped[int] = mapped_column(Integer)
-    quantity: Mapped[int] = mapped_column(Integer, default=True)
+    quantity: Mapped[int] = mapped_column(Integer)
 
 # Описание таблицы Order и ее колонок
 class Order(Base):
