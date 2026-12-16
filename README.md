@@ -1,65 +1,38 @@
-# Мой бекенд на FastAPI, SQLAlchemy, PostgreSQL
+# FastAPI Backend — Mini Warehouse API
 
-- В данном бекенд проекте написан чистый архитектурный код с тестами, базой данных, орм и веб фреймворком fastai
+Мини-сервис складского учёта: товары, заказы, списание остатков.
 
 ## Стек
-
 - FastAPI 0.99.0
-- SQLAlchemy 2.0
-- Pytest
+- SQLAlchemy 2.0 (async) + asyncpg
+- PostgreSQL (Neon)
 - Pydantic v1
-- slowapi
-
-## Роуты
-- GET
-/all_products (Отдача товаров)
-- POST
-/products (Создание товара)
-/orders (Создание заказа)
-
-## Безопасность
-
-- slowapi
-
-настройка slowapi вынесена в отдельный файл: /app/configs/limiter.py.<br/>slowapi используется в роутах для ограничения запросов с одного ip.<br/>Limiter импользуется в виде декораторов (@limiter.limit("60/minute")).
-## База Данных
-
-#### OrderRepository
-Методы класса OrderRepository
-
-- create_order<br/>
-Создание заказа через SQLAlchemy - add(), get(), rollback(), commit()
-
-#### ProductRepository
-Методы класса ProductRepository:
-
-- create_product<br/>
-Создание товара через SQLAlchemy - add(), commit(), refresh(), rollback()
-
-- get_all_products<br/>
-Возврат товаров через SQLAlchemy - select()
+- slowapi (rate limit)
+- pytest (тесты)
 
 ## Запуск
+1. `git clone "https://github.com/daniilbik2013/fastapi-backend"`
+2. `pip install -r requirements.txt`
+3. `uvicorn app.main:app`
+4. Swagger: http://127.0.0.1:8000/docs
 
-1. Склонировать репозиторий
-```bash
-git clone "https://github.com/daniilbik2013/fastapi-backend"
-```
+## Эндпоинты
+- `POST /products` — создать товар
+- `GET /products` — список товаров
+- `POST /orders` — создать заказ (проверяет остаток)
+- `PATCH /products/{id}` — обновить товар
+- `DELETE /products/{id}` — удалить товар
 
-2. Установить зависимости
-```bash
-pip install -r requirements.txt
-```
-3. Запустить приложение
-```bash
-uvicorn app.main:app --reload
-```
+## Тесты
+`pytest` — 3 теста
 
-## Фронтенд
+## Архитектура
+- `app/routers` — роуты
+- `app/db/repositories` — репозитории (SQLAlchemy)
+- `app/db/models` — модели
+- `app/exceptions` — доменные исключения
+- `tests/` — тесты + `FakeRepo`
 
-- По возможности допишите фронтенд. Если фронтенд написан на React, Vue, Vite и других фреймворках реккоментируйте middleware в main.py, в middleware настройте allow_origins вставя туда хост или домен сервера. Подставьте вместо значений "*" чтобы разрешить запросы с любых хостов и доменов
+## Swagger
 
-- Если же фронтенд написан на JavaScript реккоментировать middleware не нужно.
-
-# LICENSE
-MIT
+![Swagger](img/swagger.png)

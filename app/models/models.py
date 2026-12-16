@@ -10,3 +10,11 @@ class ProductCreate(BaseModel):
 class OrderCreate(BaseModel):
     product_id: int
     amount: int
+
+# Pydantic модель принимающая product_id (id продукта) - целое число , для валидации входящих данных
+class ProductId(BaseModel):
+    product_id: int
+
+# Pydantic модель принимающая значения для обновления товара которая принимает список входящих изменяемых значений
+class ProductUpdate(BaseModel):
+    update_data: dict

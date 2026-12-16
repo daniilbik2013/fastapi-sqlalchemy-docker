@@ -1,2 +1,2 @@
-from app.exception.ProductNotFound import ProductNotFound
-from app.exception.NotEnoughProducts import NotEnoughProducts
+from app.exceptions.ProductNotFound import ProductNotFound
+from app.exceptions.NotEnoughProducts import NotEnoughProducts

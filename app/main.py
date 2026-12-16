@@ -1,11 +1,11 @@
 from fastapi import FastAPI, HTTPException
 from app.routers import product, order
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
 from app.configs.limiter import limiter
-from app.db import Base
-from app.db.core.db_config import engine, async_sesssion
+from app.db.models.models import Base, Order, Product
+from app.db.core.db_config import engine, async_session
 from contextlib import asynccontextmanager
-#Реккоментируй при использовании middleware
-#from fastapi.middleware.cors import CORSMiddleware
 
 # Настраиваем lifespan создавая таблицы если их еще нет
 @asynccontextmanager
@@ -23,14 +23,6 @@ app = FastAPI(lifespan=lifespan)
 # Сохраняем limiter в app
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
-
-#app.add_middleware(
-    #CORSMiddleware,
-    #allow_origins=["Пример: http://my_frontend:3000, или же просто * , * разрешает запросы с любых хостов и доменов как в allow_methods"],
-    #allow_credentials=False,
-    #allow_methods=[*],
-    #allow_headers=[*],
-#)
 
 # Импортируем роуты
 app.include_router(order.router)

@@ -4,3 +4,6 @@
 *venv
 .vscode
 *pyc
+*bak
+.bak
+.pytest_cashe

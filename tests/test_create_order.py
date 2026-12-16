@@ -50,6 +50,6 @@ def test_create_order_failed():
         "amount": 10
     })
     
-    assert response.status_code == 200
-    assert fake_product.quantity == 2
+    assert response.status_code == 400
+    assert fake_product.quantity == 5
     app.dependency_overrides.clear()

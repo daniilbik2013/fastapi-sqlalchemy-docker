@@ -1,4 +1,4 @@
-from app.excetions import ProductNotFound, NotEnoughProducts
+from app.exceptions import ProductNotFound, NotEnoughProducts
 from unittest.mock import MagicMock
 
 class FakeRepo:
@@ -11,7 +11,7 @@ class FakeRepo:
         if not product:
             return ProductNotFound()
         elif product.quantity < amount:
-            return NotEnoughProducts
+            return NotEnoughProducts()
         product.quantity -= amount
         new_order = MagicMock(id=len(self.orders) + 1, product_id=product_id, amount=amount)
         self.orders.append(new_order)

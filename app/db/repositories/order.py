@@ -1,8 +1,8 @@
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.db.models import Product, Order
+from app.db.models.models import Product, Order
 from fastapi import HTTPException
 from app.exceptions import NotEnoughProducts, ProductNotFound
-from app.config import logger
+from app.configs.config import logger
 
 class OrderRepository:
     def __init__(self, db: AsyncSession):
@@ -22,6 +22,7 @@ class OrderRepository:
         try:
             await self.db.commit()
             await self.db.refresh(new_order)
+            return new_order
         except Exception as e:
             await self.db.rollback()
             logger.error(f"Ошибка при создании задачи: {e}")
