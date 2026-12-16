@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 class ProductCreate(BaseModel):
     name: str = Field(min_length=1, max_length=50)
     price: int = Field(gt=0)
-    quantity: int = Field(gt=0)
+    quantity: int
 
 # Pydantic модель заказа, product_id (id продукта которого заказали) - целое число, amount(Кол-во нужных продуктов в заказе) - целое число
 class OrderCreate(BaseModel):
