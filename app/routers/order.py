@@ -14,7 +14,7 @@ async def create_order(request: Request, data: OrderCreate, order_repo: OrderRep
     if isinstance(order, NotEnoughProducts):
         raise HTTPException(status_code=400, detail="Товара на складе не хватает")
     elif isinstance(order, ProductNotFound):
-        raise HTTPException(status_code=400, detail="Товар на складе отсуствует")
+        raise HTTPException(status_code=404, detail="Товар на складе отсуствует")
     elif order is False:
         raise HTTPException(status_code=500, detail="Произошла ошибка при создании заказа")
     return {"status": "ok", "order_id": order.id}
