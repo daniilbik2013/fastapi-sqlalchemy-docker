@@ -12,7 +12,7 @@
 
 ## Запуск
 1. ```bash
-   git clone "https://github.com/daniilbik2013/fastapi-backend"```
+   git clone "https://github.com/daniilbik2013/fastapi-backend"
 3. ```bash
    pip install -r requirements.txt
 5. ```bash
