@@ -24,7 +24,7 @@ async def create_product(request: Request, data: ProductCreate, product_repo: Pr
 async def delete_products(request: Request, product_id: ProductId, product_repo: ProductRepository = Depends(get_product_repo)):
     delete = await product_repo.delete_product(product_id.product_id)
     if isinstance(delete, ProductNotFound):
-        raise HTTPException(status_code=400, detail="Товара с данным id нету")
+        raise HTTPException(status_code=404, detail="Товара с данным id нету")
     elif delete is False:
         raise HTTPException(status_code=500, detail="Не удалось удалить товар")
     return {"status": "ok", "product_id": delete.id}
