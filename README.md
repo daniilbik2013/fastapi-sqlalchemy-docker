@@ -40,6 +40,6 @@ docker-compose up -d
 ## 📸 Swagger UI
 ![Swagger](img/swagger.png)
 
-## License
+# 🪪 License
 
 **MIT**
