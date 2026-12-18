@@ -15,15 +15,17 @@ def test_create_product():
     mock_product_repo = AsyncMock()
     mock_product_repo.create_product.return_value = fake_product
     app.dependency_overrides[get_product_repo] = lambda: mock_product_repo
-    
-    response = client.post(
-        "/products",
-        json={
-            "name": fake_product.name,
-            "price": fake_product.price,
-            "quantity": fake_product.quantity
-        }
-    )
-    
-    assert response.status_code == 200
-    assert response.json() == {"status": "ok", "product_id": fake_product.id}
+    try:
+        response = client.post(
+            "/products",
+            json={
+                "name": fake_product.name,
+                "price": fake_product.price,
+                "quantity": fake_product.quantity
+            }
+        )
+        
+        assert response.status_code == 200
+        assert response.json() == {"status": "ok", "product_id": fake_product.id}
+    finally:
+        app.dependency_overrides.clear()

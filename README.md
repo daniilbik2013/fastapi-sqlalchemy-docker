@@ -1,41 +1,45 @@
-# FastAPI Backend — Mini Warehouse API
+# FastAPI Warehouse API
+
+![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.99.0-009688?logo=fastapi&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0-red?logo=sqlalchemy&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-passing-brightgreen?logo=pytest&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
 Мини-сервис складского учёта: товары, заказы, списание остатков.
 
-## Стек
-- FastAPI 0.99.0
-- SQLAlchemy 2.0 (async) + asyncpg
-- PostgreSQL (Neon)
-- Pydantic v1
-- slowapi (rate limit)
-- pytest (тесты)
+## 📦 Стек
 
-## Запуск
-1. ```bash
-   git clone "https://github.com/daniilbik2013/fastapi-backend"
-3. ```bash
-   pip install -r requirements.txt
-5. ```bash
-   uvicorn app.main:app
-7. Swagger: http://127.0.0.1:8000/docs
+- **FastAPI** — веб-фреймворк
+- **SQLAlchemy 2.0** — ORM (async)
+- **asyncpg** — асинхронный драйвер PostgreSQL
+- **PostgreSQL** — база данных
+- **Pydantic v1** — валидация
+- **slowapi** — rate limit
+- **pytest** — тесты
+- **Docker + docker-compose** — контейнеризация
 
-## Эндпоинты
-- `POST /products` — создать товар
-- `GET /products` — список товаров
-- `POST /orders` — создать заказ (проверяет остаток)
-- `PATCH /products/{id}` — обновить товар
-- `DELETE /products/{id}` — удалить товар
+## 🚀 Запуск
 
-## Тесты
-`pytest` — 3 теста
+### Через Docker (рекомендуется)
 
-## Архитектура
-- `app/routers` — роуты
-- `app/db/repositories` — репозитории (SQLAlchemy)
-- `app/db/models` — модели
-- `app/exceptions` — доменные исключения
-- `tests/` — тесты + `FakeRepo`
+1. Создай `.env` в корне проекта:
 
-## Swagger
-
+```env
+POSTGRES_USER=<твой_пользователь>
+POSTGRES_PASSWORD=<твой_пароль>
+POSTGRES_DB=<имя_базы>
+DB_URL=postgresql+asyncpg://<пользователь>:<пароль>@db:5432/<имя_базы>
+```
+2. Выполни в терминале:
+```bash
+docker-compose up -d
+```
+## 📸 Swagger UI
 ![Swagger](img/swagger.png)
+
+## License
+
+**MIT**

@@ -20,16 +20,18 @@ def test_create_order_success():
     app.dependency_overrides[get_product_repo] = lambda: mock_product_repo
     app.dependency_overrides[get_order_repo] = lambda: mock_order_repo
     
-    response = client.post(
-        "/orders",
-        json={
-        "product_id": 1,
-        "amount": 3
-    })
-    
-    assert response.status_code == 200
-    assert fake_product.quantity == 2
-    app.dependency_overrides.clear()
+    try:    
+        response = client.post(
+            "/orders",
+            json={
+            "product_id": 1,
+            "amount": 3
+        })
+        
+        assert response.status_code == 200
+        assert fake_product.quantity == 2
+    finally:
+        app.dependency_overrides.clear()
 
 def test_create_order_failed():
     fake_product = MagicMock()
@@ -43,13 +45,15 @@ def test_create_order_failed():
     app.dependency_overrides[get_product_repo] = lambda: mock_product_repo
     app.dependency_overrides[get_order_repo] = lambda: mock_order_repo
     
-    response = client.post(
-        "/orders",
-        json={
-        "product_id": 1,
-        "amount": 10
-    })
-    
-    assert response.status_code == 400
-    assert fake_product.quantity == 5
-    app.dependency_overrides.clear()
+    try:    
+        response = client.post(
+            "/orders",
+            json={
+            "product_id": 1,
+            "amount": 10
+        })
+        
+        assert response.status_code == 400
+        assert fake_product.quantity == 5
+    finally:
+        app.dependency_overrides.clear()
