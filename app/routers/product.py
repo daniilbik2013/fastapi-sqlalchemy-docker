@@ -2,7 +2,7 @@ from app.db import ProductRepository
 from fastapi import APIRouter, Depends, Request, HTTPException
 from app.routers.dependencies import get_product_repo
 from app.exceptions import ProductNotFound
-from app.models import ProductCreate, ProductUpdate, ProductId
+from app.models import ProductCreate, ProductUpdate
 from app.configs.limiter import limiter
 
 router = APIRouter(tags=["products"])
@@ -19,9 +19,9 @@ async def create_product(request: Request, data: ProductCreate, product_repo: Pr
         return {"status": "error"}
     return {"status": "ok", "product_id": product.id}
 
-@router.delete("/products")
+@router.delete("/products/{product_id}")
 @limiter.limit("10/minute")
-async def delete_products(request: Request, product_id: ProductId, product_repo: ProductRepository = Depends(get_product_repo)):
+async def delete_products(request: Request, product_id: int, product_repo: ProductRepository = Depends(get_product_repo)):
     delete = await product_repo.delete_product(product_id.product_id)
     if isinstance(delete, ProductNotFound):
         raise HTTPException(status_code=404, detail="Товара с данным id нету")
