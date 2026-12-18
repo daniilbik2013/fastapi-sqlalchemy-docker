@@ -25,7 +25,13 @@
 
 ### Через Docker (рекомендуется)
 
-1. Создай `.env` в корне проекта:
+**Требование:** установленный Docker и Docker Compose.
+
+1. Установи Docker (если ещё не установлен):
+   - Linux: `sudo apt install docker.io docker-compose`
+   - macOS/Windows: [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+
+2. Создай `.env` в корне проекта:
 
 ```env
 POSTGRES_USER=<твой_пользователь>
@@ -33,13 +39,13 @@ POSTGRES_PASSWORD=<твой_пароль>
 POSTGRES_DB=<имя_базы>
 DB_URL=postgresql+asyncpg://<пользователь>:<пароль>@db:5432/<имя_базы>
 ```
-2. Выполни в терминале:
+3. Выполни в терминале:
 ```bash
 docker-compose up -d
 ```
 ## 📸 Swagger UI
 ![Swagger](img/swagger.png)
 
-## License
+# 🪪 License
 
 **MIT**
